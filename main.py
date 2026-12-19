@@ -3,16 +3,6 @@ import random
 import sys
 import asyncio
 import pygame
-
-async def main():
-    # ... existing setup ...
-    while running:
-        # ... existing game loop ...
-        pygame.display.flip()
-        await asyncio.sleep(0)  # yields to the browser every frame
-
-if __name__ == "__main__":
-    asyncio.run(main())
 # Logical canvas resolution & dense monospaced ASCII grid
 WIDTH, HEIGHT = 1280, 720
 FPS = 60
@@ -1282,7 +1272,7 @@ def draw_star_ascii(put_cell, cx: float, cy: float, t: float):
             put_cell(cc + ox, rc + oy, z_top, ch, 255 * fade, 224 * fade, 108 * fade)
 
 
-def main():
+async def main():
     pygame.init()
     flags = pygame.RESIZABLE | getattr(pygame, "SCALED", 0)
     screen = pygame.display.set_mode((WIDTH, HEIGHT), flags)
@@ -1447,7 +1437,7 @@ def main():
     running = True
 
     while running:
-        dt = min(0.04, clock.tick(FPS) / 1000.0)
+        dt = min(0.04, clock.tick(60) / 1000.0)
         t += dt
 
         for event in pygame.event.get():
@@ -2274,11 +2264,9 @@ def main():
             hint.set_alpha(clamp_byte(195 * clamp((11.0 - t) / 1.8)))
             screen.blit(hint, (18, HEIGHT - 28))
 
-        pygame.display.flip()
+        await asyncio.sleep(0)
 
     pygame.quit()
-    sys.exit()
-
 
 if __name__ == "__main__":
-    main()
+    asyncio.run(main())
