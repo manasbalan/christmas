@@ -1,8 +1,18 @@
 import math
 import random
 import sys
+import asyncio
 import pygame
 
+async def main():
+    # ... existing setup ...
+    while running:
+        # ... existing game loop ...
+        pygame.display.flip()
+        await asyncio.sleep(0)  # yields to the browser every frame
+
+if __name__ == "__main__":
+    asyncio.run(main())
 # Logical canvas resolution & dense monospaced ASCII grid
 WIDTH, HEIGHT = 1280, 720
 FPS = 60
